@@ -1,0 +1,16 @@
+{
+  "name": "@markeydown/shared",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "bunx tsc --project tsconfig.json",
+    "lint": "bunx eslint src --max-warnings=0",
+    "typecheck": "bunx tsc --project tsconfig.json",
+    "test": "bunx vitest run --passWithNoTests"
+  }
+}
+

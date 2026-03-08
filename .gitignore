@@ -1,0 +1,9 @@
+node_modules
+.turbo
+.cache
+dist
+out
+release
+coverage
+.DS_Store
+*.log

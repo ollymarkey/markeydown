@@ -1,0 +1,35 @@
+{
+  "name": "markeydown",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source markdown editor monorepo with web and Electron apps.",
+  "packageManager": "bun@1.2.1",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "bunx turbo run dev --parallel",
+    "dev:web": "bunx turbo run dev --filter=@markeydown/web",
+    "dev:desktop": "bunx turbo run dev --filter=@markeydown/desktop",
+    "build": "bunx turbo run build",
+    "lint": "bunx turbo run lint",
+    "typecheck": "bunx turbo run typecheck",
+    "test": "bunx turbo run test",
+    "package:desktop": "bunx turbo run package --filter=@markeydown/desktop"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "25.3.5",
+    "eslint": "10.0.3",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "globals": "17.4.0",
+    "turbo": "2.8.14",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.56.1"
+  }
+}
+

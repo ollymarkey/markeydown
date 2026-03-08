@@ -1,0 +1,50 @@
+{
+  "name": "@markeydown/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Markeydown desktop markdown editor.",
+  "author": "Markeydown contributors",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "lint": "bunx eslint src electron.vite.config.ts --max-warnings=0",
+    "typecheck": "bunx tsc --project tsconfig.json",
+    "test": "bunx vitest run --passWithNoTests",
+    "package": "bun run build && electron-builder"
+  },
+  "build": {
+    "appId": "com.markeydown.desktop",
+    "productName": "Markeydown",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "dependencies": {
+    "@markeydown/app-shell": "workspace:*",
+    "@markeydown/platform": "workspace:*",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "25.3.5",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.4",
+    "electron": "40.8.0",
+    "electron-builder": "26.8.1",
+    "electron-vite": "5.0.0",
+    "vite": "7.3.1",
+    "vitest": "4.0.18"
+  }
+}
