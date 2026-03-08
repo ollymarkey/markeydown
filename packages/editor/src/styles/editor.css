@@ -4,27 +4,26 @@
 }
 
 .markeydown-editor__surface {
+  position: relative;
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 0 1rem 3rem;
+  padding: 0.15rem 1rem 4rem;
+}
+
+.markeydown-editor__canvas {
+  min-height: 100%;
 }
 
 .markeydown-editor__content {
-  width: min(100%, 860px);
-  min-height: calc(100vh - 13rem);
+  width: min(100%, 780px);
+  min-height: calc(100vh - 15rem);
   margin: 0 auto;
-  padding: 4.5rem 5rem 6rem;
-  border: 1px solid rgba(40, 48, 57, 0.08);
-  border-radius: 10px;
-  background: #fffdfa;
-  box-shadow:
-    0 1px 0 rgba(23, 28, 33, 0.06),
-    0 18px 55px rgba(23, 28, 33, 0.08);
-  color: #1f2529;
-  font-family: 'Aptos', 'Segoe UI', sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.8;
+  padding: 0 1rem 8rem 6.4rem;
+  color: #2f2d29;
+  font-family: 'Aptos', 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  font-size: 1.03rem;
+  line-height: 1.72;
   outline: none;
 }
 
@@ -33,10 +32,23 @@
   outline: none;
 }
 
+.markeydown-editor__content .ProseMirror > * {
+  margin: 0;
+}
+
+.markeydown-editor__content .ProseMirror > * + * {
+  margin-top: 0.52rem;
+}
+
+.markeydown-editor__content .ProseMirror p,
+.markeydown-editor__content .ProseMirror li p {
+  color: #37352f;
+}
+
 .markeydown-editor__content .ProseMirror p.is-editor-empty:first-child::before {
   float: left;
   height: 0;
-  color: rgba(63, 72, 82, 0.45);
+  color: rgba(55, 53, 47, 0.38);
   pointer-events: none;
   content: attr(data-placeholder);
 }
@@ -44,54 +56,322 @@
 .markeydown-editor__content h1,
 .markeydown-editor__content h2,
 .markeydown-editor__content h3 {
-  margin: 1.5rem 0 0.75rem;
-  line-height: 1.2;
-  color: #171d22;
-  font-family: 'Aptos Display', 'Segoe UI', sans-serif;
+  margin-top: 1.7rem;
+  margin-bottom: 0.45rem;
+  color: #2c2a26;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
 }
 
-.markeydown-editor__content p,
+.markeydown-editor__content h1 {
+  font-size: 2.15rem;
+  font-weight: 760;
+}
+
+.markeydown-editor__content h2 {
+  font-size: 1.55rem;
+  font-weight: 710;
+}
+
+.markeydown-editor__content h3 {
+  font-size: 1.18rem;
+  font-weight: 680;
+}
+
 .markeydown-editor__content ul,
-.markeydown-editor__content ol,
-.markeydown-editor__content blockquote,
-.markeydown-editor__content pre {
-  margin: 0.9rem 0;
+.markeydown-editor__content ol {
+  padding-left: 1.45rem;
 }
 
-.markeydown-editor__content code {
-  padding: 0.15rem 0.35rem;
-  border-radius: 0.45rem;
-  background: rgba(40, 48, 57, 0.08);
-}
-
-.markeydown-editor__content pre {
-  padding: 1rem 1.1rem;
-  border-radius: 1rem;
-  background: #1b2229;
-  color: #f5f7f9;
-  overflow-x: auto;
+.markeydown-editor__content li + li {
+  margin-top: 0.18rem;
 }
 
 .markeydown-editor__content blockquote {
   margin-left: 0;
-  padding-left: 1rem;
-  border-left: 3px solid rgba(108, 121, 134, 0.35);
-  color: rgba(31, 37, 41, 0.7);
+  padding-left: 0.95rem;
+  border-left: 3px solid rgba(55, 53, 47, 0.18);
+  color: rgba(55, 53, 47, 0.74);
+}
+
+.markeydown-editor__content code {
+  padding: 0.15rem 0.34rem;
+  border-radius: 0.42rem;
+  background: rgba(55, 53, 47, 0.08);
+  font-family:
+    'JetBrains Mono',
+    'SFMono-Regular',
+    Consolas,
+    'Liberation Mono',
+    monospace;
+  font-size: 0.92em;
+}
+
+.markeydown-editor__content pre {
+  margin: 0.9rem 0;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(55, 53, 47, 0.1);
+  border-radius: 0.95rem;
+  background: #f1f1ef;
+  color: #2f2d29;
+  overflow-x: auto;
+}
+
+.markeydown-editor__content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.markeydown-editor__content hr {
+  border: 0;
+  border-top: 1px solid rgba(55, 53, 47, 0.12);
+  margin: 1.2rem 0;
 }
 
 .markeydown-editor__content a {
-  color: #2563eb;
+  color: #0f62fe;
+  text-decoration-color: rgba(15, 98, 254, 0.3);
+}
+
+.markeydown-editor__content ul[data-type='taskList'] {
+  padding-left: 0.35rem;
+  list-style: none;
+}
+
+.markeydown-editor__content ul[data-type='taskList'] li {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+}
+
+.markeydown-editor__content ul[data-type='taskList'] label {
+  margin-top: 0.3rem;
+}
+
+.markeydown-editor__slash-trigger {
+  color: rgba(55, 53, 47, 0.54);
+}
+
+.markeydown-editor__menu {
+  position: absolute;
+  z-index: 30;
+  width: min(24rem, calc(100vw - 2.5rem));
+  border: 1px solid rgba(55, 53, 47, 0.12);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 44px rgba(25, 23, 20, 0.12);
+  backdrop-filter: blur(18px);
+}
+
+.markeydown-editor__menu--slash {
+  max-height: min(32rem, calc(100vh - 8rem));
+  overflow: auto;
+}
+
+.markeydown-editor__menu--block {
+  width: min(26rem, calc(100vw - 2.5rem));
+}
+
+.markeydown-editor__menu-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.95rem 0.7rem;
+  border-bottom: 1px solid rgba(55, 53, 47, 0.08);
+}
+
+.markeydown-editor__menu-header span {
+  color: rgba(55, 53, 47, 0.54);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.markeydown-editor__menu-header strong {
+  color: #2f2d29;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.markeydown-editor__menu-group {
+  padding: 0.55rem;
+}
+
+.markeydown-editor__menu-group + .markeydown-editor__menu-group {
+  border-top: 1px solid rgba(55, 53, 47, 0.06);
+}
+
+.markeydown-editor__menu-group-label {
+  margin: 0 0 0.45rem;
+  padding: 0 0.3rem;
+  color: rgba(55, 53, 47, 0.5);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.markeydown-editor__menu-group-items {
+  display: grid;
+  gap: 0.22rem;
+}
+
+.markeydown-editor__menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.68rem 0.72rem;
+  border: 0;
+  border-radius: 0.82rem;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.markeydown-editor__menu-item:hover,
+.markeydown-editor__menu-item.is-selected {
+  background: rgba(55, 53, 47, 0.06);
+}
+
+.markeydown-editor__menu-item-icon {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(55, 53, 47, 0.08);
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.72);
+  color: #2f2d29;
+}
+
+.markeydown-editor__menu-item-icon svg,
+.markeydown-editor__gutter-button svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.markeydown-editor__menu-item-icon circle,
+.markeydown-editor__gutter-button circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.markeydown-editor__menu-item-copy {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.markeydown-editor__menu-item-copy strong {
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.markeydown-editor__menu-item-copy span {
+  color: rgba(55, 53, 47, 0.62);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.markeydown-editor__menu-empty {
+  padding: 1rem;
+  color: rgba(55, 53, 47, 0.62);
+  font-size: 0.88rem;
+}
+
+.markeydown-editor__gutter {
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  gap: 0.34rem;
+}
+
+.markeydown-editor__gutter-button {
+  display: inline-flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(55, 53, 47, 0.1);
+  border-radius: 0.62rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: rgba(55, 53, 47, 0.68);
+  box-shadow: 0 10px 28px rgba(25, 23, 20, 0.08);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.markeydown-editor__gutter-button:hover {
+  border-color: rgba(55, 53, 47, 0.18);
+  background: #fff;
+  color: #2f2d29;
+}
+
+.markeydown-editor__block-menu-footer {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.65rem 0.55rem 0.7rem;
+  border-top: 1px solid rgba(55, 53, 47, 0.08);
+}
+
+.markeydown-editor__block-action {
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  border: 0;
+  border-radius: 0.78rem;
+  background: transparent;
+  color: #2f2d29;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.markeydown-editor__block-action:hover {
+  background: rgba(55, 53, 47, 0.06);
+}
+
+.markeydown-editor__block-action.is-danger {
+  color: #b42318;
+}
+
+@media (max-width: 1200px) {
+  .markeydown-editor__content {
+    padding-left: 5.3rem;
+  }
 }
 
 @media (max-width: 900px) {
   .markeydown-editor__surface {
-    padding: 0 0 2rem;
+    padding: 0 0 3rem;
   }
 
   .markeydown-editor__content {
-    min-height: calc(100vh - 9rem);
-    padding: 3rem 1.5rem 4rem;
-    border-radius: 0;
-    box-shadow: none;
+    width: 100%;
+    min-height: calc(100vh - 11rem);
+    padding: 0 1rem 5rem;
+  }
+
+  .markeydown-editor__gutter {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .markeydown-editor__menu {
+    width: min(22rem, calc(100vw - 1.5rem));
   }
 }

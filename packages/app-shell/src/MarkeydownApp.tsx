@@ -196,65 +196,68 @@ export function MarkeydownApp({
     setStatusMessage('Started a new markdown document')
   }
 
+  const capabilityLabel =
+    capabilities.target === 'desktop'
+      ? 'Desktop'
+      : capabilities.supportsNativeFileDialogs
+        ? 'Browser native'
+        : 'Browser fallback'
+
   return (
     <div className="markeydown-shell">
-      <main className="markeydown-shell__workspace">
-        <section className="markeydown-shell__editor-column">
-          <div className="markeydown-shell__document-toolbar">
-            <div className="markeydown-shell__controls-group">
-              <ToolbarButton disabled={isBusy} onClick={handleNewDocument}>
-                New
-              </ToolbarButton>
-              <ToolbarButton disabled={isBusy} onClick={() => void handleOpen()}>
-                Open
-              </ToolbarButton>
-              <ToolbarButton disabled={isBusy} onClick={() => void handleSave()}>
-                Save
-              </ToolbarButton>
-              <ToolbarButton disabled={isBusy} onClick={() => void handleSaveAs()}>
-                Save As
-              </ToolbarButton>
-            </div>
-            <div className="markeydown-shell__controls-group">
-              <ToolbarButton
-                variant="primary"
-                onClick={() =>
-                  setChatPanelState((currentState) =>
-                    currentState === 'open' ? 'closed' : 'open'
-                  )
-                }
-              >
-                {chatPanelState === 'open' ? 'Hide chat' : 'Open chat'}
-              </ToolbarButton>
-            </div>
+      <header className="markeydown-shell__topbar">
+        <div className="markeydown-shell__topbar-copy">
+          <p className="markeydown-shell__eyebrow">Markeydown</p>
+          <div className="markeydown-shell__topbar-meta">
+            <p className="markeydown-shell__topbar-filename">
+              {documentState.handle.name}
+            </p>
+            <p className="markeydown-shell__topbar-status">{statusMessage}</p>
+          </div>
+        </div>
+
+        <div className="markeydown-shell__topbar-actions">
+          <div className="markeydown-shell__controls-group">
+            <span
+              className={`markeydown-shell__document-state${
+                documentState.handle.dirty ? ' is-dirty' : ''
+              }`}
+            >
+              {documentState.handle.dirty ? 'Unsaved' : 'Saved'}
+            </span>
+            <span className="markeydown-shell__capability-label">{capabilityLabel}</span>
           </div>
 
-          <section className="markeydown-shell__page-shell">
-            <div className="markeydown-shell__page-meta">
-              <div>
-                <h1 className="markeydown-shell__document-name">
-                  {documentState.handle.name}
-                </h1>
-                <p className="markeydown-shell__page-subtitle">{statusMessage}</p>
-              </div>
-              <div className="markeydown-shell__page-status">
-                <span
-                  className={`markeydown-shell__document-state${
-                    documentState.handle.dirty ? ' is-dirty' : ''
-                  }`}
-                >
-                  {documentState.handle.dirty ? 'Unsaved' : 'Saved'}
-                </span>
-                <span className="markeydown-shell__capability-label">
-                  {capabilities.target === 'desktop'
-                    ? 'Desktop'
-                    : capabilities.supportsNativeFileDialogs
-                      ? 'Browser native'
-                      : 'Browser fallback'}
-                </span>
-              </div>
-            </div>
+          <div className="markeydown-shell__controls-group">
+            <ToolbarButton disabled={isBusy} onClick={handleNewDocument}>
+              New
+            </ToolbarButton>
+            <ToolbarButton disabled={isBusy} onClick={() => void handleOpen()}>
+              Open
+            </ToolbarButton>
+            <ToolbarButton disabled={isBusy} onClick={() => void handleSave()}>
+              Save
+            </ToolbarButton>
+            <ToolbarButton disabled={isBusy} onClick={() => void handleSaveAs()}>
+              Save As
+            </ToolbarButton>
+            <ToolbarButton
+              variant="primary"
+              onClick={() =>
+                setChatPanelState((currentState) =>
+                  currentState === 'open' ? 'closed' : 'open'
+                )
+              }
+            >
+              {chatPanelState === 'open' ? 'Hide chat' : 'Open chat'}
+            </ToolbarButton>
+          </div>
+        </div>
+      </header>
 
+      <main className="markeydown-shell__workspace">
+        <section className="markeydown-shell__editor-column">
+          <section className="markeydown-shell__page-shell">
             <MarkdownEditor
               key={documentState.handle.id}
               initialValue={documentState.markdown}
@@ -273,8 +276,8 @@ export function MarkeydownApp({
             <p className="markeydown-shell__panel-label">Chat</p>
             <h2>Assistant rail</h2>
             <p>
-              This stays intentionally quiet for now. The editor remains the primary
-              surface, and this rail is just a reserved place for future AI actions.
+              This rail stays intentionally quiet for now. The writing surface remains
+              primary, and this space is reserved for future AI actions.
             </p>
             <ul className="markeydown-shell__panel-list">
               <li>Summarize the current note</li>

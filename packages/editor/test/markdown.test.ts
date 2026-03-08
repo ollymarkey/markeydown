@@ -15,6 +15,9 @@ describe('roundTripMarkdown', () => {
       '1. alpha',
       '2. beta',
       '',
+      '- [ ] draft command palette',
+      '- [x] keep markdown first',
+      '',
       '> quoted thought',
       '',
       '```ts',
@@ -32,6 +35,8 @@ describe('roundTripMarkdown', () => {
     expect(output).toContain('[link](https://example.com)')
     expect(output).toContain('- one')
     expect(output).toContain('1. alpha')
+    expect(output).toContain('- [ ] draft command palette')
+    expect(output).toContain('- [x] keep markdown first')
     expect(output).toContain('> quoted thought')
     expect(output).toContain('```ts')
     expect(output).toContain('---')

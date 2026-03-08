@@ -8,7 +8,10 @@ export function createHeadlessMarkdownEditor(markdown = '') {
   return new Editor({
     content: markdown,
     contentType: 'markdown',
-    extensions: createMarkdownExtensions('Start writing markdown...')
+    extensions: createMarkdownExtensions({
+      placeholderText: 'Start writing markdown...',
+      onSlashMenuStateChange: () => undefined
+    })
   })
 }
 
@@ -20,4 +23,3 @@ export function roundTripMarkdown(markdown: string) {
 
   return serialized
 }
-

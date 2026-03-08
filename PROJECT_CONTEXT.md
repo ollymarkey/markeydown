@@ -14,6 +14,7 @@ Markeydown is intended to become a fully open-source, Cursor-style markdown edit
 The implemented milestone is intentionally narrow:
 
 - edit a single markdown document
+- use slash commands and block controls for markdown-safe blocks
 - open/save/save-as that document in web and desktop
 - share one React UI shell across both targets
 - keep the right-side chat rail as a UI shell only
@@ -55,7 +56,7 @@ The implemented milestone is intentionally narrow:
 ## Markdown constraints
 
 - Source of truth on disk is markdown text.
-- Supported Milestone 1 syntax includes headings, emphasis, links, lists, blockquotes, code blocks, horizontal rules, undo, and redo.
+- Supported Milestone 1 syntax includes headings, emphasis, links, bullet lists, ordered lists, task lists, blockquotes, code blocks, horizontal rules, undo, and redo.
 - `@tiptap/markdown` is currently used behind the editor package boundary because its upstream docs describe it as beta.
 - If markdown round-trip behavior changes, update tests in `packages/editor/test`.
 
@@ -103,4 +104,3 @@ bun run package:desktop
 - Treat browser file access as capability-based; keep fallbacks working.
 - If multi-file support is added later, revisit the file bridge interface because the current milestone only needs one active document at a time.
 - Preserve the narrow Electron preload API and avoid exposing raw Node primitives to the renderer.
-
