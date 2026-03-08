@@ -198,34 +198,9 @@ export function MarkeydownApp({
 
   return (
     <div className="markeydown-shell">
-      <div className="markeydown-shell__aurora" aria-hidden="true" />
-      <header className="markeydown-shell__topbar">
-        <div>
-          <p className="markeydown-shell__eyebrow">Open source markdown editor</p>
-          <h1 className="markeydown-shell__title">Markeydown</h1>
-        </div>
-        <div className="markeydown-shell__document-meta">
-          <span className="markeydown-shell__document-name">
-            {documentState.handle.name}
-          </span>
-          <span
-            className={`markeydown-shell__document-state${
-              documentState.handle.dirty ? ' is-dirty' : ''
-            }`}
-          >
-            {documentState.handle.dirty ? 'Unsaved changes' : 'Saved'}
-          </span>
-          {documentState.handle.lastSavedAt ? (
-            <span className="markeydown-shell__document-timestamp">
-              {new Date(documentState.handle.lastSavedAt).toLocaleString()}
-            </span>
-          ) : null}
-        </div>
-      </header>
-
       <main className="markeydown-shell__workspace">
         <section className="markeydown-shell__editor-column">
-          <div className="markeydown-shell__controls">
+          <div className="markeydown-shell__document-toolbar">
             <div className="markeydown-shell__controls-group">
               <ToolbarButton disabled={isBusy} onClick={handleNewDocument}>
                 New
@@ -254,22 +229,38 @@ export function MarkeydownApp({
             </div>
           </div>
 
-          <div className="markeydown-shell__statusbar">
-            <span>{statusMessage}</span>
-            <span>
-              {capabilities.target === 'desktop'
-                ? 'Desktop workspace'
-                : capabilities.supportsNativeFileDialogs
-                  ? 'Browser native file dialogs enabled'
-                  : 'Browser fallback file access mode'}
-            </span>
-          </div>
+          <section className="markeydown-shell__page-shell">
+            <div className="markeydown-shell__page-meta">
+              <div>
+                <h1 className="markeydown-shell__document-name">
+                  {documentState.handle.name}
+                </h1>
+                <p className="markeydown-shell__page-subtitle">{statusMessage}</p>
+              </div>
+              <div className="markeydown-shell__page-status">
+                <span
+                  className={`markeydown-shell__document-state${
+                    documentState.handle.dirty ? ' is-dirty' : ''
+                  }`}
+                >
+                  {documentState.handle.dirty ? 'Unsaved' : 'Saved'}
+                </span>
+                <span className="markeydown-shell__capability-label">
+                  {capabilities.target === 'desktop'
+                    ? 'Desktop'
+                    : capabilities.supportsNativeFileDialogs
+                      ? 'Browser native'
+                      : 'Browser fallback'}
+                </span>
+              </div>
+            </div>
 
-          <MarkdownEditor
-            key={documentState.handle.id}
-            initialValue={documentState.markdown}
-            onChange={updateDocument}
-          />
+            <MarkdownEditor
+              key={documentState.handle.id}
+              initialValue={documentState.markdown}
+              onChange={updateDocument}
+            />
+          </section>
         </section>
 
         <aside
@@ -279,12 +270,11 @@ export function MarkeydownApp({
           aria-hidden={chatPanelState === 'closed'}
         >
           <div className="markeydown-shell__chat-card">
-            <p className="markeydown-shell__panel-label">Chat rail</p>
-            <h2>Assistant panel shell</h2>
+            <p className="markeydown-shell__panel-label">Chat</p>
+            <h2>Assistant rail</h2>
             <p>
-              This panel is intentionally UI-only for Milestone 1. It reserves the
-              Cursor-style right rail for future AI actions without coupling the
-              editor to any backend yet.
+              This stays intentionally quiet for now. The editor remains the primary
+              surface, and this rail is just a reserved place for future AI actions.
             </p>
             <ul className="markeydown-shell__panel-list">
               <li>Summarize the current note</li>

@@ -1,70 +1,30 @@
 .markeydown-editor {
-  display: flex;
   flex: 1;
   min-height: 0;
-  flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 28%),
-    rgba(10, 17, 21, 0.86);
-  box-shadow: 0 32px 70px rgba(2, 8, 12, 0.28);
-}
-
-.markeydown-editor__toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(8, 13, 16, 0.72);
-}
-
-.markeydown-editor__button {
-  min-width: 3rem;
-  padding: 0.6rem 0.8rem;
-  border: 0;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--color-text);
-  font: inherit;
-  cursor: pointer;
-  transition:
-    transform 120ms ease,
-    background-color 120ms ease,
-    opacity 120ms ease;
-}
-
-.markeydown-editor__button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.markeydown-editor__button.is-active {
-  background: linear-gradient(135deg, rgba(243, 168, 79, 0.85), rgba(205, 98, 63, 0.85));
-  color: #131416;
-}
-
-.markeydown-editor__button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
 }
 
 .markeydown-editor__surface {
   flex: 1;
   min-height: 0;
+  overflow: auto;
+  padding: 0 1rem 3rem;
 }
 
 .markeydown-editor__content {
-  height: 100%;
-  min-height: 100%;
-  padding: 2rem;
-  color: var(--color-text);
-  font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
-  font-size: 1rem;
+  width: min(100%, 860px);
+  min-height: calc(100vh - 13rem);
+  margin: 0 auto;
+  padding: 4.5rem 5rem 6rem;
+  border: 1px solid rgba(40, 48, 57, 0.08);
+  border-radius: 10px;
+  background: #fffdfa;
+  box-shadow:
+    0 1px 0 rgba(23, 28, 33, 0.06),
+    0 18px 55px rgba(23, 28, 33, 0.08);
+  color: #1f2529;
+  font-family: 'Aptos', 'Segoe UI', sans-serif;
+  font-size: 1.05rem;
   line-height: 1.8;
-  overflow: auto;
   outline: none;
 }
 
@@ -76,7 +36,7 @@
 .markeydown-editor__content .ProseMirror p.is-editor-empty:first-child::before {
   float: left;
   height: 0;
-  color: var(--color-muted);
+  color: rgba(63, 72, 82, 0.45);
   pointer-events: none;
   content: attr(data-placeholder);
 }
@@ -86,7 +46,8 @@
 .markeydown-editor__content h3 {
   margin: 1.5rem 0 0.75rem;
   line-height: 1.2;
-  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  color: #171d22;
+  font-family: 'Aptos Display', 'Segoe UI', sans-serif;
 }
 
 .markeydown-editor__content p,
@@ -100,24 +61,37 @@
 .markeydown-editor__content code {
   padding: 0.15rem 0.35rem;
   border-radius: 0.45rem;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(40, 48, 57, 0.08);
 }
 
 .markeydown-editor__content pre {
   padding: 1rem 1.1rem;
   border-radius: 1rem;
-  background: rgba(4, 8, 10, 0.92);
+  background: #1b2229;
+  color: #f5f7f9;
   overflow-x: auto;
 }
 
 .markeydown-editor__content blockquote {
   margin-left: 0;
   padding-left: 1rem;
-  border-left: 3px solid rgba(243, 168, 79, 0.85);
-  color: rgba(235, 240, 242, 0.82);
+  border-left: 3px solid rgba(108, 121, 134, 0.35);
+  color: rgba(31, 37, 41, 0.7);
 }
 
 .markeydown-editor__content a {
-  color: #f3b765;
+  color: #2563eb;
 }
 
+@media (max-width: 900px) {
+  .markeydown-editor__surface {
+    padding: 0 0 2rem;
+  }
+
+  .markeydown-editor__content {
+    min-height: calc(100vh - 9rem);
+    padding: 3rem 1.5rem 4rem;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
